@@ -2,6 +2,17 @@
 
 Phiên bản hiện tại của Skill ghi trong tệp [version.txt](./version.txt). Bản phát hành đầy đủ xem tại [GitHub Releases](https://github.com/kiencang/skill-luka-loop/releases).
 
+## [2.0.0] - 2026-12-29
+- **Mở rộng hỗ trợ đa nền tảng Agent (không chỉ riêng Gemini Task):**
+  - Skill nay hoạt động thống nhất trên **mọi AI Web có môi trường Linux** (Gemini Task, Claude Web, ChatGPT…) và **các Agent chạy trên máy tính cá nhân** (Claude Code, Antigravity CLI, Codex trên Windows, macOS và Linux), đồng thời giữ tương thích ngược hoàn toàn với Gemini Task.
+  - **Đường dẫn chia sách & đầu ra linh hoạt (`split_pdf_book.py`, `book_splitter`):** cho phép đặt tệp PDF nguồn ở bất kỳ vị trí nào trong thư mục làm việc hiện tại (không bắt buộc phải chép vào `input/`), vẫn giữ nguyên mọi lớp chặn path traversal, UNC, NTFS ADS và symlink/junction. Thư mục đầu ra mặc định tự nhận diện môi trường: dùng `book-split/` trên máy cá nhân và AI Web thông thường, tự động chuyển sang `artifacts/file_generation/ttl=63d/intermediate/book-split/` khi chạy trên Gemini Task (chấp nhận cả hai đường dẫn hợp lệ).
+  - **Tự động nhận diện font tiếng Việt đa hệ điều hành (Bước 2.5, `translate_figure.py`):** bổ sung tìm kiếm font tiếng Việt (Regular, Medium, SemiBold, Bold, Italic) trên **Windows** (`Inter`, `Noto Sans`, `Segoe UI`, `Arial`, `Calibri`, `Tahoma`, `DejaVu Sans`) và **macOS** (`Inter`, `Noto Sans`, `Arial`, `DejaVu Sans`, `Helvetica Neue`, `SFNS`); nếu không tìm thấy font bản địa thì tự động lùi về danh sách font mặc định của Linux và `fc-match`.
+  - **Chuẩn hóa bộ chỉ dẫn (`SKILL.md`, `si_split.md`, `si_long_doc.md`, `si_figure.md`) & `README.md`:** khái quát hóa `<SKILL_DIR>`, `<WORKDIR>`, `<OUT_DIR>` và `<SPLIT_DIR>`, tách nhánh khởi động Bước 0 giữa Gemini Task và các nền tảng khác, hỗ trợ cả shell bash (Linux/macOS) lẫn PowerShell (Windows), và bổ sung hướng dẫn cài đặt/sử dụng trên máy cá nhân cùng AI Web trong `README.md`.
+- **Nạp đầy đủ sổ tay kinh nghiệm dịch thuật thực chiến (`si_experience.md`):**
+  - Đóng gói nguyên văn toàn bộ sổ tay kinh nghiệm dịch thuật (§0–§31: nguyên tắc tôn trọng bản gốc tuyệt đối và không tự sửa lỗi tác giả, quy trình 3 bước & 8 dấu hiệu chống văn dịch, văn phong theo thể loại từ giáo trình/sách hài đến văn học/light novel, bảng xưng hô theo cặp `người nói → người nghe`, câu nhắc lại nguyên văn, xử lý chữ trên mọi trang ảnh và danh sách kiểm duyệt) vào `si_experience.md` và gắn nạp bắt buộc cùng `si_translation.md` ở cả luồng trực tiếp lẫn subagent tài liệu dài (`si_long_doc.md`).
+- **Môi trường phát triển & kiểm thử:**
+  - Bổ sung `tests/requirements-dev.txt` (`ruff==0.15.7`), thêm bộ kiểm thử nhận diện font đa nền tảng (`TestCrossPlatformFontDiscovery`), cập nhật kiểm thử bảo mật/contract cho `book_splitter` và `si_experience.md`, đồng thời sửa so sánh đường dẫn ngắn 8.3 trên Windows trong `test_book_planner.py`.
+
 ## [1.0.52] - 2026-12-25
 - Dịch chữ trên ảnh (Bước 2.5) xóa chữ gốc chính xác và mượt hơn hẳn trên các sơ đồ phức tạp ngay ở chế độ tự động (`auto`):
   - **Nhãn xoay nghiêng** (như nhãn dọc cạnh tam giác pha, trục nghiêng hay mũi tên chéo) nay chỉ xóa gọn theo đúng dải chữ xoay thay vì xóa cả hình chữ nhật thẳng trục, nên không còn cắt nhầm vào mũi tên hay các con số vạch chia nằm gần góc khung.

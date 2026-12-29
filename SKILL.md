@@ -26,8 +26,8 @@ Bộ kỹ năng độc lập nền tảng (dùng chung cho **AI Web có môi tr�
 ## Bước 0: Nạp tài nguyên, định vị `scripts/` & Kiểm tra bộ xử lý PDF (một lần mỗi phiên)
 
 1. **Định vị tài nguyên skill:**
-   - **Nếu đang chạy trên Gemini Task** (môi trường có công cụ `get_skill_resources`) và `skills/user/skill-luka-loop/scripts/` chưa có đủ tệp trên đĩa: gọi **`get_skill_resources`** trong **đúng 1 lượt** với toàn bộ các tệp `scripts/...` có trong `file_names` — kèm `si_translation.md` (Luồng B) hoặc `si_split.md` (Luồng A). *(Chưa nạp `si_layout.md` ở bước này — giữ nguyên cơ chế nạp theo pha.)*
-   - **Trên các nền tảng khác** (Claude Web, ChatGPT, Claude Code, Antigravity CLI, Codex): các tệp trong `<SKILL_DIR>` đã có sẵn trên đĩa — bỏ qua `get_skill_resources`, đọc trực tiếp `si_translation.md` (Luồng B) hoặc `si_split.md` (Luồng A) từ `<SKILL_DIR>`.
+   - **Nếu đang chạy trên Gemini Task** (môi trường có công cụ `get_skill_resources`) và `skills/user/skill-luka-loop/scripts/` chưa có đủ tệp trên đĩa: gọi **`get_skill_resources`** trong **đúng 1 lượt** với toàn bộ các tệp `scripts/...` có trong `file_names` — kèm `si_translation.md` và `si_experience.md` (Luồng B) hoặc `si_split.md` (Luồng A). *(Chưa nạp `si_layout.md` ở bước này — giữ nguyên cơ chế nạp theo pha.)*
+   - **Trên các nền tảng khác** (Claude Web, ChatGPT, Claude Code, Antigravity CLI, Codex): các tệp trong `<SKILL_DIR>` đã có sẵn trên đĩa — bỏ qua `get_skill_resources`, đọc trực tiếp `si_translation.md` và `si_experience.md` (Luồng B) hoặc `si_split.md` (Luồng A) từ `<SKILL_DIR>`.
 2. **Gắn `scripts/` (nếu cần) & kiểm tra bộ xử lý PDF:** Trên Linux/macOS (có thể gộp cùng lệnh Bước 1 hoặc A1 trong 1 lượt; trên Windows gọi trực tiếp `<SKILL_DIR>/scripts/...` bằng `python -B` và kiểm tra tương đương):
 
 ```bash
@@ -47,9 +47,9 @@ Chỉ chạy khi người dùng yêu cầu chia sách/tách chương, hoặc khi
 
 ## Luồng B: Dịch PDF sang HTML Giữ Bố Cục (quy trình tách pha tiết kiệm token)
 
-### Bước 1: Tách ảnh & Nạp Chỉ dẫn Chuyên Dịch (`si_translation.md`)
+### Bước 1: Tách ảnh & Nạp Chỉ dẫn Chuyên Dịch (`si_translation.md` + `si_experience.md`)
 
-> **Nạp chỉ dẫn theo pha:** Ngay trong lượt Bước 1, chạy **đồng thời** lệnh tách ảnh dưới đây và **CHỈ đọc trọn 1 lần** [si_translation.md](./si_translation.md) (đọc toàn bộ trong một lần, không chia đoạn). **CHƯA đọc `si_layout.md` ở Bước 1** để tập trung tối đa cho chất lượng dịch ở Bước 2.
+> **Nạp chỉ dẫn theo pha:** Ngay trong lượt Bước 1, chạy **đồng thời** lệnh tách ảnh dưới đây và **đọc trọn** [si_translation.md](./si_translation.md) cùng [si_experience.md](./si_experience.md) (toàn văn sổ tay kinh nghiệm dịch thuật thực chiến). **CHƯA đọc `si_layout.md` ở Bước 1** để tập trung tối đa cho chất lượng dịch ở Bước 2.
 
 ```bash
 python3 -B scripts/extract_pdf_assets.py extract --pdf '<input.pdf>' --out-dir 'work/assets'
